@@ -1,0 +1,69 @@
+---
+name: codebase-learn
+description: "learn skill for large repositories. Use only when the user explicitly asks to learn."
+---
+# Codebase Learn
+
+## Overview
+
+This skill is for turning one completed task or one targeted module into reusable project knowledge.
+
+It gives the user two concrete outputs: a concise knowledge card (`knowledge/*.md`) and/or a reusable method playbook (`methods/*.md`), both in strict templates so they stay easy to search and reuse later.
+
+## HARD-GATE
+
+1. Trigger only when user explicitly asks for `learn`.
+2. Handle exactly one learn objective per run.
+3. Persist only to:
+   - `knowledge/*.md`
+   - `methods/*.md`
+4. Every persisted file must use frontmatter:
+   - `id` (must be `K-<slug>` or `M-<slug>`)
+   - `updated_at` (ISO8601 UTC, e.g. `2026-03-07T23:40:00Z`)
+   - `keywords` (3-8 domain keywords)
+5. Must strictly follow templates:
+   - `knowledge/_template.md`
+   - `methods/_template.md`
+   - No custom section names or missing required sections.
+6. No auto-trigger, no multi-intent routing, no side outputs beyond this skill scope.
+7. Must create a task checklist first and execute it strictly in order.
+
+## Mandatory Task Checklist (Strict Order)
+
+The agent must create this checklist first, then execute items one by one in order. Do not skip or reorder.
+
+1. Clarify learn target:
+   - Confirm exactly what the user wants to learn from task context or target module/doc path.
+2. Extract keywords:
+   - Extract 3-8 concrete keywords (domain terms, not generic words).
+3. Retrieve existing knowledge:
+   - Use `rg` with the keywords to check whether related files already exist in `knowledge/*.md` and `methods/*.md`.
+4. Learn and summarize:
+   - Read the most relevant sources and summarize new learnings as:
+   - one knowledge card candidate (`K-*`) and/or one method candidate (`M-*`).
+5. Update or create:
+   - If related file exists, update it.
+   - If not, create a new file from template.
+   - Keep `K <-> M` references when relevant.
+
+## Standard Retrieval Command
+
+`rg -l -i -g "knowledge/**/*.md" -g "methods/**/*.md" "kw1|kw2|kw3" .`
+
+## Summarize Contract
+
+For each learn run, report:
+
+1. Learn target
+2. Keywords
+3. Matched paths
+4. Updated/created files
+5. What new knowledge was added
+
+## Key Principles
+
+1. Learn is explicit, never implicit.
+2. Keep one objective per run.
+3. Prefer concise, domain-specific keywords.
+4. Reuse existing cards/methods before creating new ones.
+5. Keep outputs template-compliant and minimal.
