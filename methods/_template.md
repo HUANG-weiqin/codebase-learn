@@ -1,8 +1,12 @@
 ---
 id: M-<slug>
+type: procedure
 updated_at: 2026-03-07T23:40:00Z
 keywords: [k1, k2, k3]
 ---
+
+<!-- type enum: procedure | diagnosis | optimization | migration | verification -->
+
 # M-<slug> <method name>
 
 ## Use-When

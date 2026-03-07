@@ -1,6 +1,6 @@
 ---
 name: codebase-learn
-description: "learn skill for large repositories. Use only when the user explicitly asks to learn."
+description: "learn skill for large repositories. Use only when the user explicitly asks you to learn."
 ---
 # Codebase Learn
 
@@ -19,8 +19,13 @@ It gives the user two concrete outputs: a concise knowledge card (`knowledge/*.m
    - `methods/*.md`
 4. Every persisted file must use frontmatter:
    - `id` (must be `K-<slug>` or `M-<slug>`)
+   - `type` (must use allowed enum for knowledge/method)
    - `updated_at` (ISO8601 UTC, e.g. `2026-03-07T23:40:00Z`)
    - `keywords` (3-8 domain keywords)
+   - Knowledge `type` enum:
+     - `concept` | `example` | `pitfall` | `decision` | `constraint` | `signal`
+   - Method `type` enum:
+     - `procedure` | `diagnosis` | `optimization` | `migration` | `verification`
 5. Must strictly follow templates:
    - `knowledge/_template.md`
    - `methods/_template.md`
