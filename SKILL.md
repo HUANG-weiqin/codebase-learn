@@ -53,7 +53,7 @@ The agent must create this checklist first, then execute items one by one in ord
 
 ## Standard Retrieval Command
 
-`rg -l -i -g "knowledge/**/*.md" -g "methods/**/*.md" "kw1|kw2|kw3" .`
+`rg -l -i -g "knowledge/**/*.md" -g "methods/**/*.md" -g "!**/_template.md" "kw1|kw2|kw3" .`
 
 ## Summarize Contract
 
@@ -61,9 +61,10 @@ For each learn run, report:
 
 1. Learn target
 2. Keywords
-3. Matched paths
-4. Updated/created files
-5. What new knowledge was added
+3. Type
+4. Matched paths
+5. Updated/created files
+6. What new knowledge was added
 
 ## Key Principles
 
