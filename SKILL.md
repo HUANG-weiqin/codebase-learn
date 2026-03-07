@@ -8,16 +8,20 @@ description: "learn skill for large repositories. Use only when the user explici
 
 This skill is for turning one completed task or one targeted module into reusable project knowledge.
 
-It gives the user two concrete outputs: a concise knowledge card (`knowledge/*.md`) and/or a reusable method playbook (`methods/*.md`), both in strict templates so they stay easy to search and reuse later.
+It gives the user two concrete outputs: a concise knowledge card (`.codebase-experience/knowledge/*.md`) and/or a reusable method playbook (`.codebase-experience/methods/*.md`), both in strict templates so they stay easy to search and reuse later.
 
 ## HARD-GATE
 
 1. Trigger only when user explicitly asks for `learn`.
 2. Handle exactly one learn objective per run.
-3. Persist only to:
-   - `knowledge/*.md`
-   - `methods/*.md`
-4. Every persisted file must use frontmatter:
+3. Before starting the learn task, ensure `.codebase-experience/` exists.
+   - If missing, create:
+     - `.codebase-experience/knowledge/`
+     - `.codebase-experience/methods/`
+4. Persist only to:
+   - `.codebase-experience/knowledge/*.md`
+   - `.codebase-experience/methods/*.md`
+5. Every persisted file must use frontmatter:
    - `id` (must be `K-<slug>` or `M-<slug>`)
    - `type` (must use allowed enum for knowledge/method)
    - `updated_at` (ISO8601 UTC, e.g. `2026-03-07T23:40:00Z`)
@@ -26,12 +30,12 @@ It gives the user two concrete outputs: a concise knowledge card (`knowledge/*.m
      - `concept` | `example` | `pitfall` | `decision` | `constraint` | `signal`
    - Method `type` enum:
      - `procedure` | `diagnosis` | `optimization` | `migration` | `verification`
-5. Must strictly follow templates:
-   - `knowledge/_template.md`
-   - `methods/_template.md`
+6. Must strictly follow templates:
+   - `.codebase-experience/knowledge/_template.md`
+   - `.codebase-experience/methods/_template.md`
    - No custom section names or missing required sections.
-6. No auto-trigger, no multi-intent routing, no side outputs beyond this skill scope.
-7. Must create a task checklist first and execute it strictly in order.
+7. No auto-trigger, no multi-intent routing, no side outputs beyond this skill scope.
+8. Must create a task checklist first and execute it strictly in order.
 
 ## Mandatory Task Checklist (Strict Order)
 
@@ -42,7 +46,7 @@ The agent must create this checklist first, then execute items one by one in ord
 2. Extract keywords:
    - Extract 3-8 concrete keywords (domain terms, not generic words).
 3. Retrieve existing knowledge:
-   - Use `rg` with the keywords to check whether related files already exist in `knowledge/*.md` and `methods/*.md`.
+   - Use `rg` with the keywords to check whether related files already exist in `.codebase-experience/knowledge/*.md` and `.codebase-experience/methods/*.md`.
 4. Learn and summarize:
    - Read the most relevant sources and summarize new learnings as:
    - one knowledge card candidate (`K-*`) and/or one method candidate (`M-*`).
@@ -53,7 +57,7 @@ The agent must create this checklist first, then execute items one by one in ord
 
 ## Standard Retrieval Command
 
-`rg -l -i -g "knowledge/**/*.md" -g "methods/**/*.md" -g "!**/_template.md" "kw1|kw2|kw3" .`
+`rg -l -i --hidden -g ".codebase-experience/knowledge/**/*.md" -g ".codebase-experience/methods/**/*.md" -g "!.codebase-experience/**/_template.md" "kw1|kw2|kw3" .`
 
 ## Summarize Contract
 
