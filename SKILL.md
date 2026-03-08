@@ -36,6 +36,7 @@ It gives the user two concrete outputs: a concise knowledge card (`.codebase-exp
    - No custom section names or missing required sections.
 7. No auto-trigger, no multi-intent routing, no side outputs beyond this skill scope.
 8. Must create a task checklist first and execute it strictly in order.
+9. If a perfect existing match is found, must ask user whether this is an update and whether to continue relearning before step 4.
 
 ## Mandatory Task Checklist (Strict Order)
 
@@ -47,6 +48,12 @@ The agent must create this checklist first, then execute items one by one in ord
    - Extract 3-8 concrete keywords (domain terms, not generic words).
 3. Retrieve existing knowledge:
    - Use `rg` with the keywords to check whether related files already exist in `.codebase-experience/knowledge/*.md` and `.codebase-experience/methods/*.md`.
+   - Treat as perfect match when learn target exactly matches existing card/method, title, or exact keyword phrase.
+   - If perfect match exists:
+     - Tell user the knowledge/method already exists.
+     - Provide the matched file path(s).
+     - Ask whether this is a knowledge update and whether to continue relearning.
+     - Do not continue to step 4 until user confirms.
 4. Learn and summarize:
    - Read the most relevant sources and summarize new learnings as:
    - one knowledge card candidate (`K-*`) and/or one method candidate (`M-*`).
