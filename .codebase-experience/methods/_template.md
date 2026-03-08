@@ -1,11 +1,15 @@
 ---
 id: M-<slug>
 type: procedure
+state: active
+superseded_by:
+review_reason:
 updated_at: 2026-03-07T23:40:00Z
 keywords: [k1, k2, k3]
 ---
 
 <!-- type enum: procedure | diagnosis | optimization | migration | verification -->
+<!-- state enum: active | needs-review | deprecated -->
 
 # M-<slug> <method name>
 

@@ -1,11 +1,15 @@
 ---
 id: K-<slug>
 type: concept
+state: active
+superseded_by:
+review_reason:
 updated_at: 2026-03-07T23:40:00Z
 keywords: [k1, k2, k3]
 ---
 
 <!-- type enum: concept | example | pitfall | decision | constraint | signal -->
+<!-- state enum: active | needs-review | deprecated -->
 
 # K-<slug> <one-line conclusion>
 
