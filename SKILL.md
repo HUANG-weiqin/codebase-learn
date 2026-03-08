@@ -76,7 +76,7 @@ You MUST create a task for each of these items and complete them one by one in o
 
 ## Standard Retrieval Command
 
-`rg -l -i --hidden -g ".codebase-experience/knowledge/**/*.md" -g ".codebase-experience/methods/**/*.md" -g "!.codebase-experience/**/_template.md" "kw1|kw2|kw3" .`
+`rg -l -i --hidden -g ".codebase-experience/knowledge/*.md" -g ".codebase-experience/methods/*.md" -g "!.codebase-experience/**/_template.md" "kw1|kw2|kw3" .`
 
 ## Summarize Contract
 
