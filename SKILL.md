@@ -15,13 +15,16 @@ It gives the user two concrete outputs: a concise knowledge card (`.codebase-exp
 1. Trigger only when user explicitly asks for `learn`.
 2. Handle exactly one learn objective per run.
 3. Before starting the learn task, ensure `.codebase-experience/` exists.
+
    - If missing, create:
      - `.codebase-experience/knowledge/`
      - `.codebase-experience/methods/`
 4. Persist only to:
+
    - `.codebase-experience/knowledge/*.md`
    - `.codebase-experience/methods/*.md`
 5. Every persisted file must use frontmatter:
+
    - `id` (must be `K-<slug>` or `M-<slug>`)
    - `type` (must use allowed enum for knowledge/method)
    - `state` (`active` | `needs-review` | `deprecated`)
@@ -34,6 +37,7 @@ It gives the user two concrete outputs: a concise knowledge card (`.codebase-exp
    - Method `type` enum:
      - `procedure` | `diagnosis` | `optimization` | `migration` | `verification`
 6. Must strictly follow templates:
+
    - `.codebase-experience/knowledge/_template.md`
    - `.codebase-experience/methods/_template.md`
    - No custom section names or missing required sections.
@@ -41,15 +45,10 @@ It gives the user two concrete outputs: a concise knowledge card (`.codebase-exp
 8. Must create a task checklist first and execute it strictly in order.
 9. If a perfect existing match is found, must ask user whether this is an update and whether to continue relearning before step 4.
 10. If an existing fact is outdated, must check one-hop linked items via `K <-> M` refs and update impacted items or mark them `needs-review`.
-   - `Outdated fact` means newly observed evidence conflicts with an existing statement.
-   - Do not treat a fact as outdated only because `updated_at` is old.
-11. If `.codebase-experience` conflicts with current source code or docs, source-of-truth is current code/docs.
-   - Execute using current code/docs.
-   - Mark conflicting knowledge/method item as `needs-review` with `review_reason`.
 
 ## Mandatory Task Checklist (Strict Order)
 
-The agent must create this checklist first, then execute items one by one in order. Do not skip or reorder.
+You MUST create a task for each of these items and complete them one by one in order:
 
 1. Clarify learn target:
    - Confirm exactly what the user wants to learn from task context or target module/doc path.
@@ -57,7 +56,7 @@ The agent must create this checklist first, then execute items one by one in ord
    - Extract 3-8 concrete keywords (domain terms, not generic words).
 3. Retrieve existing knowledge:
    - Use `rg` with the keywords to check whether related files already exist in `.codebase-experience/knowledge/*.md` and `.codebase-experience/methods/*.md`.
-   - Treat as perfect match when learn target exactly matches existing card/method, title, or exact keyword phrase.
+   - Treat as perfect match when learn target exactly matches existing `active` card/method, title, or exact keyword phrase.
    - If perfect match exists:
      - Tell user the knowledge/method already exists.
      - Provide the matched file path(s).
@@ -70,7 +69,7 @@ The agent must create this checklist first, then execute items one by one in ord
    - If related file exists, update it.
    - If not, create a new file from template.
    - Keep `K <-> M` references when relevant.
-   - If outdated fact is detected (evidence conflict, not age), follow `K <-> M` links for one hop and:
+   - If evidence conflict is detected, follow `K <-> M` links for one hop and:
      - update linked items that are clearly impacted.
      - mark uncertain linked items as `needs-review` instead of forcing edits.
    - If an item is replaced by a newer item, set old item to `deprecated` and fill `superseded_by`.
