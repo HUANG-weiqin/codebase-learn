@@ -84,7 +84,7 @@ For each learn run, report:
 
 1. Learn target
 2. Keywords
-3. Type
+3. Output types (K and/or M)
 4. Matched paths
 5. Updated/created files
 6. What new knowledge was added
