@@ -59,7 +59,7 @@ You MUST create and complete this checklist in order:
 4. Learn and summarize:
    - Mark done only after K/M candidate content is drafted.
 5. Update or create:
-   - Mark done only after files are written and linked items are handled.
+   - Mark done only after files are written, linked items are handled, and user reminder is sent when needed.
 
 ## Execution Flow
 
@@ -86,6 +86,7 @@ You MUST create and complete this checklist in order:
      - update linked items that are clearly impacted.
      - mark uncertain linked items as `needs-review` instead of forcing edits.
    - If an item is replaced by a newer item, set old item to `deprecated` and fill `superseded_by`.
+   - If you marked any file `needs-review` or `deprecated`, remind the user they can use the `codebase-update` skill to refresh and consolidate knowledge states.
 
 ## Standard Retrieval Command
 
