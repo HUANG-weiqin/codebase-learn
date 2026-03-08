@@ -48,7 +48,20 @@ It gives the user two concrete outputs: a concise knowledge card (`.codebase-exp
 
 ## Mandatory Task Checklist (Strict Order)
 
-You MUST create a task for each of these items and complete them one by one in order:
+You MUST create and complete this checklist in order:
+
+1. Clarify learn target:
+   - Mark done only after objective and scope are explicit.
+2. Extract keywords:
+   - Mark done only after 3-8 domain keywords are finalized.
+3. Retrieve existing knowledge:
+   - Mark done only after retrieval result and perfect-match decision are handled.
+4. Learn and summarize:
+   - Mark done only after K/M candidate content is drafted.
+5. Update or create:
+   - Mark done only after files are written and linked items are handled.
+
+## Execution Flow
 
 1. Clarify learn target:
    - Confirm exactly what the user wants to learn from task context or target module/doc path.
