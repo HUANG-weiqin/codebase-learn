@@ -38,6 +38,8 @@ It gives the user two concrete outputs: a concise knowledge card (`.codebase-exp
 8. Must create a task checklist first and execute it strictly in order.
 9. If a perfect existing match is found, must ask user whether this is an update and whether to continue relearning before step 4.
 10. If an existing fact is outdated, must check one-hop linked items via `K <-> M` refs and update impacted items or mark them `Needs-Review`.
+   - `Outdated fact` means newly observed evidence conflicts with an existing statement.
+   - Do not treat a fact as outdated only because `updated_at` is old.
 
 ## Mandatory Task Checklist (Strict Order)
 
@@ -62,7 +64,7 @@ The agent must create this checklist first, then execute items one by one in ord
    - If related file exists, update it.
    - If not, create a new file from template.
    - Keep `K <-> M` references when relevant.
-   - If outdated fact is detected, follow `K <-> M` links for one hop and:
+   - If outdated fact is detected (evidence conflict, not age), follow `K <-> M` links for one hop and:
      - update linked items that are clearly impacted.
      - mark uncertain linked items as `Needs-Review` instead of forcing edits.
 
