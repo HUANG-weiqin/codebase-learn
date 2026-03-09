@@ -1,5 +1,5 @@
 ---
-name: codebase-learn
+sname: codebase-learn
 description: "learn skill for large repositories. Use only when the user explicitly asks you to learn."
 ---
 # Codebase Learn
@@ -53,7 +53,7 @@ You MUST create and complete this checklist in order:
 1. Clarify learn target:
    - Mark done only after objective and scope are explicit.
 2. Extract keywords:
-   - Mark done only after 3-8 domain keywords are finalized.
+   - Mark done only after the active K/M keyword pool is extracted and 3-8 retrieval keywords are selected from it if match enought, if not fallback to extract from context.
 3. Retrieve existing knowledge:
    - Mark done only after retrieval result and perfect-match decision are handled.
 4. Learn and summarize:
@@ -66,9 +66,11 @@ You MUST create and complete this checklist in order:
 1. Clarify learn target:
    - Confirm exactly what the user wants to learn from task context or target module/doc path.
 2. Extract keywords:
-   - Extract 3-8 concrete keywords (domain terms, not generic words).
+   - Run `<codebase-learn dir>/scripts/extract-keyword-pool.ps1` to scan only `.codebase-experience/knowledge/K-*.md` and `.codebase-experience/methods/M-*.md`.
+   - Select 3-8 retrieval keywords from that pool. Do not invent new keywords when match enought keywords.
+   - if match keywords < 3, state that explicitly and fall back to extract 3-8 concrete keywords from context .
 3. Retrieve existing knowledge:
-   - Use `rg` with the keywords to check whether related files already exist in `.codebase-experience/knowledge/*.md` and `.codebase-experience/methods/*.md`.
+   - Use `rg` with the selected keywords to check whether related files already exist in `.codebase-experience/knowledge/K-*.md` and `.codebase-experience/methods/M-*.md`.
    - Treat as perfect match when learn target exactly matches existing `active` card/method, title, or exact keyword phrase.
    - If perfect match exists:
      - Tell user the knowledge/method already exists.
@@ -88,9 +90,15 @@ You MUST create and complete this checklist in order:
    - If an item is replaced by a newer item, set old item to `deprecated` and fill `superseded_by`.
    - If you marked any file `needs-review` or `deprecated`, remind the user they can use the `codebase-update` skill to refresh and consolidate knowledge states.
 
+## Standard Keyword Pool Command
+
+Resolve `scripts/extract-keyword-pool.ps1` relative to this skill directory first, not the agent's current working directory.
+
+`powershell -ExecutionPolicy Bypass -File <codebase-learn dir>/scripts/extract-keyword-pool.ps1 -RepositoryRoot <target-repo-root>`
+
 ## Standard Retrieval Command
 
-`rg -l -i --hidden -g ".codebase-experience/knowledge/*.md" -g ".codebase-experience/methods/*.md" -g "!.codebase-experience/**/_template.md" "kw1|kw2|kw3" .`
+`rg -l -i --hidden -g ".codebase-experience/knowledge/K-*.md" -g ".codebase-experience/methods/M-*.md" "kw1|kw2|kw3" .`
 
 ## Summarize Contract
 
@@ -108,6 +116,6 @@ For each learn run, report:
 
 1. Learn is explicit, never implicit.
 2. Keep one objective per run.
-3. Prefer concise, domain-specific keywords.
+3. Prefer existing active K/M keywords over newly invented search terms.
 4. Reuse existing cards/methods before creating new ones.
 5. Keep outputs template-compliant and minimal.
